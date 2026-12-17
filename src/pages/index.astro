@@ -131,10 +131,16 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
 
   if (heroSlot && heroAvatar && headerWrap && floatingAvatar) {
     const HERO_SIZE = 64;
-    const HEADER_SIZE = 28;
-    const HEADER_GAP = 10;
     const SCROLL_DISTANCE = 150;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const getHeaderMetrics = () => {
+      const isCompact = window.innerWidth < 640;
+      return {
+        size: isCompact ? 24 : 28,
+        gap: isCompact ? 6 : 10,
+      };
+    };
 
     let rafId = 0;
 
@@ -143,6 +149,7 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
 
     const updateAvatar = () => {
       rafId = 0;
+      const { size: headerSize, gap: headerGap } = getHeaderMetrics();
       const scrollY = Math.max(0, window.scrollY);
       const raw = Math.min(1, scrollY / SCROLL_DISTANCE);
 
@@ -150,8 +157,8 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
         const docked = raw >= 0.7;
         floatingAvatar.style.opacity = "0";
         heroAvatar.style.opacity = docked ? "0" : "1";
-        headerWrap.style.width = docked ? `${HEADER_SIZE}px` : "0px";
-        headerWrap.style.marginRight = docked ? `${HEADER_GAP}px` : "0px";
+        headerWrap.style.width = docked ? `${headerSize}px` : "0px";
+        headerWrap.style.marginRight = docked ? `${headerGap}px` : "0px";
         headerWrap.style.opacity = docked ? "1" : "0";
         headerWrap.tabIndex = docked ? 0 : -1;
         return;
@@ -172,15 +179,15 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
       if (raw >= 0.999) {
         heroAvatar.style.opacity = "0";
         floatingAvatar.style.opacity = "0";
-        headerWrap.style.width = `${HEADER_SIZE}px`;
-        headerWrap.style.marginRight = `${HEADER_GAP}px`;
+        headerWrap.style.width = `${headerSize}px`;
+        headerWrap.style.marginRight = `${headerGap}px`;
         headerWrap.style.opacity = "1";
         headerWrap.tabIndex = 0;
         return;
       }
 
-      headerWrap.style.width = `${HEADER_SIZE * p}px`;
-      headerWrap.style.marginRight = `${HEADER_GAP * p}px`;
+      headerWrap.style.width = `${headerSize * p}px`;
+      headerWrap.style.marginRight = `${headerGap * p}px`;
       headerWrap.style.opacity = "0";
       headerWrap.tabIndex = -1;
 
@@ -189,12 +196,12 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
 
       const startCx = heroRect.left + heroRect.width / 2;
       const startCy = heroRect.top + heroRect.height / 2;
-      const endCx = headerRect.left + HEADER_SIZE / 2;
+      const endCx = headerRect.left + headerSize / 2;
       const endCy = headerRect.top + headerRect.height / 2;
 
       const cx = startCx + (endCx - startCx) * p;
       const cy = startCy + (endCy - startCy) * p;
-      const scale = 1 + (HEADER_SIZE / HERO_SIZE - 1) * p;
+      const scale = 1 + (headerSize / HERO_SIZE - 1) * p;
 
       const tx = cx - HERO_SIZE / 2;
       const ty = cy - HERO_SIZE / 2;

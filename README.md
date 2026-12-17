@@ -1,54 +1,73 @@
-# Astro Starter Kit: Basics
+# Gabriel Gómez — Portfolio
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal portfolio built with **Astro**, **Tailwind CSS**, and **TypeScript**, showcasing experience, featured production projects, technical stack, and AI-assisted engineering workflow.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Highlights
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- **Single source of truth**: All profile details, experience, projects, stack, and education live in `src/data/portfolio.ts`.
+- **Scroll-linked header avatar**: GPU-composited avatar transition (`translate3d` + `scale`) that docks into the floating navigation pill on scroll, with `prefers-reduced-motion` support.
+- **Static & lightweight**: Zero runtime framework overhead, optimized WebP avatar (`public/avatar.webp`), and strict Astro + TypeScript checks.
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+## Tech Stack
 
-## 🚀 Project Structure
+- [Astro 4](https://astro.build/)
+- [Tailwind CSS 3](https://tailwindcss.com/) (`@astrojs/tailwind`)
+- [TypeScript](https://www.typescriptlang.org/) (`astro/tsconfigs/strict`)
+- [Onest Variable](https://fontsource.org/fonts/onest) (`@fontsource-variable/onest`)
+- [pnpm](https://pnpm.io/)
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project Structure
 
 ```text
 /
 ├── public/
+│   ├── avatar.webp
 │   └── favicon.svg
 ├── src/
 │   ├── components/
-│   │   └── Card.astro
+│   │   ├── About.astro
+│   │   ├── Badge.astro
+│   │   ├── Experience.astro
+│   │   ├── ExperienceItem.astro
+│   │   ├── Footer.astro
+│   │   ├── Header.astro
+│   │   ├── Projects.astro
+│   │   ├── SectionContainer.astro
+│   │   ├── SocialPill.astro
+│   │   └── TechStack.astro
+│   ├── data/
+│   │   └── portfolio.ts
+│   ├── icons/
 │   ├── layouts/
 │   │   └── Layout.astro
 │   └── pages/
 │       └── index.astro
-└── package.json
+├── astro.config.mjs
+├── package.json
+├── pnpm-workspace.yaml
+└── tailwind.config.mjs
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Local Development
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```sh
+pnpm install
+pnpm dev
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Command        | Action                                                |
+| :------------- | :---------------------------------------------------- |
+| `pnpm install` | Install dependencies                                  |
+| `pnpm dev`     | Start local dev server at `http://localhost:4321`     |
+| `pnpm build`   | Run `astro check` and build static output to `dist/`  |
+| `pnpm preview` | Preview the production build locally                  |
 
-## 🧞 Commands
+## Updating Content
 
-All commands are run from the root of the project, from a terminal:
+Edit `src/data/portfolio.ts` to update profile info, work experience, projects, skills, or education. To replace the avatar, drop an optimized image into `public/` and update `PROFILE.avatar`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Contact
 
-## 👀 Want to learn more?👌
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- LinkedIn: [linkedin.com/in/gabrielgomezp](https://www.linkedin.com/in/gabrielgomezp)
+- GitHub: [github.com/ggabrielgp](https://github.com/ggabrielgp)
+- Email: `gaabriel.gomezp@gmail.com`
