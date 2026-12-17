@@ -131,30 +131,50 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
 
   if (heroSlot && heroAvatar && headerWrap && floatingAvatar) {
     const HERO_SIZE = 64;
-    const SCROLL_DISTANCE = 150;
+    const SCROLL_DISTANCE = 140;
+    const SMOOTHING = 0.24;
+    const EPSILON = 0.0015;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const getHeaderMetrics = () => {
-      const isCompact = window.innerWidth < 640;
-      return {
-        size: isCompact ? 24 : 28,
-        gap: isCompact ? 6 : 10,
-      };
-    };
+    let headerSize = 28;
+    let headerGap = 10;
+    let heroDocCx = 0;
+    let heroDocCy = 0;
+    let targetCx = 0;
+    let targetCy = 0;
 
+    let current = 0;
+    let target = 0;
     let rafId = 0;
 
-    const easeInOutCubic = (t: number) =>
-      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
-    const updateAvatar = () => {
-      rafId = 0;
-      const { size: headerSize, gap: headerGap } = getHeaderMetrics();
-      const scrollY = Math.max(0, window.scrollY);
-      const raw = Math.min(1, scrollY / SCROLL_DISTANCE);
+    const measure = () => {
+      const isCompact = window.innerWidth < 640;
+      headerSize = isCompact ? 24 : 28;
+      headerGap = isCompact ? 6 : 10;
 
+      const prevWidth = headerWrap.style.width;
+      const prevMargin = headerWrap.style.marginRight;
+
+      headerWrap.style.width = `${headerSize}px`;
+      headerWrap.style.marginRight = `${headerGap}px`;
+
+      const heroRect = heroSlot.getBoundingClientRect();
+      const headerRect = headerWrap.getBoundingClientRect();
+
+      heroDocCx = heroRect.left + heroRect.width / 2;
+      heroDocCy = heroRect.top + window.scrollY + heroRect.height / 2;
+      targetCx = headerRect.left + headerSize / 2;
+      targetCy = headerRect.top + headerRect.height / 2;
+
+      headerWrap.style.width = prevWidth;
+      headerWrap.style.marginRight = prevMargin;
+    };
+
+    const render = (progress: number) => {
       if (reducedMotion.matches) {
-        const docked = raw >= 0.7;
+        const docked = progress >= 0.7;
         floatingAvatar.style.opacity = "0";
         heroAvatar.style.opacity = docked ? "0" : "1";
         headerWrap.style.width = docked ? `${headerSize}px` : "0px";
@@ -164,9 +184,7 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
         return;
       }
 
-      const p = easeInOutCubic(raw);
-
-      if (raw <= 0.001) {
+      if (progress <= EPSILON) {
         heroAvatar.style.opacity = "1";
         floatingAvatar.style.opacity = "0";
         headerWrap.style.width = "0px";
@@ -176,7 +194,7 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
         return;
       }
 
-      if (raw >= 0.999) {
+      if (progress >= 1 - EPSILON) {
         heroAvatar.style.opacity = "0";
         floatingAvatar.style.opacity = "0";
         headerWrap.style.width = `${headerSize}px`;
@@ -186,21 +204,17 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
         return;
       }
 
+      const p = easeOutCubic(progress);
+      const scrollY = Math.max(0, window.scrollY);
+      const startCy = Math.max(targetCy, heroDocCy - scrollY);
+
       headerWrap.style.width = `${headerSize * p}px`;
       headerWrap.style.marginRight = `${headerGap * p}px`;
       headerWrap.style.opacity = "0";
       headerWrap.tabIndex = -1;
 
-      const heroRect = heroSlot.getBoundingClientRect();
-      const headerRect = headerWrap.getBoundingClientRect();
-
-      const startCx = heroRect.left + heroRect.width / 2;
-      const startCy = heroRect.top + heroRect.height / 2;
-      const endCx = headerRect.left + headerSize / 2;
-      const endCy = headerRect.top + headerRect.height / 2;
-
-      const cx = startCx + (endCx - startCx) * p;
-      const cy = startCy + (endCy - startCy) * p;
+      const cx = heroDocCx + (targetCx - heroDocCx) * p;
+      const cy = startCy + (targetCy - startCy) * p;
       const scale = 1 + (headerSize / HERO_SIZE - 1) * p;
 
       const tx = cx - HERO_SIZE / 2;
@@ -211,14 +225,50 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
       floatingAvatar.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
     };
 
-    const scheduleUpdate = () => {
+    const tick = () => {
+      rafId = 0;
+
+      if (reducedMotion.matches) {
+        current = target;
+        render(current);
+        return;
+      }
+
+      const delta = target - current;
+      if (Math.abs(delta) <= EPSILON) {
+        current = target;
+        render(current);
+        return;
+      }
+
+      current += delta * SMOOTHING;
+      render(current);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      const scrollY = Math.max(0, window.scrollY);
+      target = Math.min(1, scrollY / SCROLL_DISTANCE);
       if (!rafId) {
-        rafId = window.requestAnimationFrame(updateAvatar);
+        rafId = window.requestAnimationFrame(tick);
       }
     };
 
-    updateAvatar();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    const onResize = () => {
+      measure();
+      const scrollY = Math.max(0, window.scrollY);
+      target = Math.min(1, scrollY / SCROLL_DISTANCE);
+      current = target;
+      render(current);
+    };
+
+    measure();
+    const initialScroll = Math.max(0, window.scrollY);
+    target = Math.min(1, initialScroll / SCROLL_DISTANCE);
+    current = target;
+    render(current);
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
   }
 </script>
