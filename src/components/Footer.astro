@@ -1,20 +1,41 @@
-<footer class="rounded-lg shadow m-4 bg-black/20 backdrop-blur-lg w-full xl:w-[1120px] mx-auto mb-10">
-  <div
-    class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between"
-  >
-    <span class="text-sm sm:text-center text-yellow-200/50"
-      >© 2023 <a href="https://flowbite.com/" class="hover:underline"
-        >GabrielGomez</a
-      >. Casi todos los derechos reservados.
-    </span>
-    <ul
-      class="flex flex-wrap items-center mt-3 text-sm font-medium text-white/90 sm:mt-0"
-    >
+---
+import { PROFILE } from "../data/portfolio";
+---
+
+<footer
+  id="contacto"
+  class="mx-auto mt-24 w-full max-w-4xl border-t border-white/10 px-4 py-8 text-sm text-neutral-400"
+>
+  <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+    <p>© 2026 {PROFILE.name}. Construido con Astro y Tailwind CSS.</p>
+    <ul class="flex flex-wrap items-center gap-5 font-medium text-neutral-300">
       <li>
-        <a href="#" class="hover:underline me-4 md:me-6">Sobre mí</a>
+        <a
+          href={PROFILE.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition hover:text-white"
+        >
+          LinkedIn
+        </a>
       </li>
       <li>
-        <a href="#" class="hover:underline">Contacto</a>
+        <a
+          href={PROFILE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition hover:text-white"
+        >
+          GitHub
+        </a>
+      </li>
+      <li>
+        <a
+          href={`mailto:${PROFILE.email}`}
+          class="transition hover:text-white"
+        >
+          Contacto
+        </a>
       </li>
     </ul>
   </div>

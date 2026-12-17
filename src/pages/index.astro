@@ -1,83 +1,217 @@
 ---
-import Badge from "../components/Badge.astro";
 import Layout from "../layouts/Layout.astro";
-import LinkedinIcon from "../icons/Linkedin.astro";
+import Badge from "../components/Badge.astro";
 import SocialPill from "../components/SocialPill.astro";
+import SectionContainer from "../components/SectionContainer.astro";
+import Experience from "../components/Experience.astro";
+import Projects from "../components/Projects.astro";
+import TechStack from "../components/TechStack.astro";
+import About from "../components/About.astro";
+
+import LinkedinIcon from "../icons/Linkedin.astro";
 import GitHubIcon from "../icons/GitHub.astro";
 import MailIcon from "../icons/Mail.astro";
-import Experience from "../components/Experience.astro";
-import Briefcase from "../icons/Briefcase.astro";
-import SectionContainer from "../components/SectionContainer.astro";
+import BriefcaseIcon from "../icons/Briefcase.astro";
+import CodeIcon from "../icons/Code.astro";
+import LayersIcon from "../icons/Layers.astro";
+import UserIcon from "../icons/User.astro";
+import MapPinIcon from "../icons/MapPin.astro";
+
+import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
 ---
 
-<Layout
-  title="Porfolio de Gabriel - Desarrollador y Programador Web con 3 años de experiencia."
-  description="Conecta con Gabriel para crear tu aplicación web o móvil."
->
-  <main class="px-4">
-    <SectionContainer class="py-24 pb-60">
-      <img class="rounded-full size-12" src="/pape.jfif" alt="foto" />
-      <h1
-        class="text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-row gap-x-4 pb-6 lg:pb-10 pt-5"
-      >
-        Hola, soy Gabriel
-        <a
-          href="https://linkedin.com/in/gabriel-gómez-248819186/"
-          target="_blank"
-          rel="noopener"
-          class="flex justify-center items-center"
-        >
-          <Badge>Disponible para trabajar</Badge>
-        </a>
-      </h1>
-      <h2 class="text-xl lg:text-2xl opacity-80 text-wrap max-w-[700px]">
-        <span
-          class="font-bold text-blue-200 drop-shadow-md hover:drop-shadow-xl"
-          >Ingeniero en Informática.</span
-        >
-        <br />
-        <span>3+ años de experiencia.</span>
-        <span class="text-yellow-200">Desarrollador Web.</span>
-        <span class="text-red-200"><br />De Valparaíso, Chile🌶️.</span>
-        <br />
-        <span class="opacity-75"
-          >Especializado en Javascript con React y Node</span
-        >
-      </h2>
+<Layout title={PROFILE.seoTitle} description={PROFILE.seoDescription}>
+  <img
+    id="floating-avatar"
+    src={PROFILE.avatar}
+    alt=""
+    aria-hidden="true"
+    width="64"
+    height="64"
+    class="pointer-events-none fixed left-0 top-0 z-[60] size-16 rounded-full border border-white/20 object-cover opacity-0 shadow-lg shadow-black/40 will-change-transform"
+  />
 
-      <nav class="flex gap-4 mt-8 flex-wrap">
-        <SocialPill
-          href="https://linkedin.com/in/gabriel-gómez-248819186/"
+  <main id="top" class="space-y-24 px-4 pb-8 pt-12 sm:pt-16">
+    <SectionContainer>
+      <div class="flex flex-wrap items-center gap-4">
+        <div id="hero-avatar-slot" class="size-16 shrink-0">
+          <img
+            id="hero-avatar"
+            class="size-16 rounded-full border border-white/15 object-cover shadow-lg shadow-black/40"
+            src={PROFILE.avatar}
+            alt={`Foto de ${PROFILE.name}`}
+            width="64"
+            height="64"
+          />
+        </div>
+        <a
+          href={PROFILE.linkedin}
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
+          class="transition hover:opacity-90"
         >
-          <LinkedinIcon class="size-4 md:size-6" />
-          LinkedIn
-        </SocialPill>
-        <SocialPill
-          href="https://github.com/ggabrielgp"
-          target="_blank"
-          rel="noopener"
-        >
-          <GitHubIcon class="size-4 md:size-6" />
-          GitHub
-        </SocialPill>
-        <SocialPill
-          href="mailto:stgabrielgp@gmail.com"
-          target="_blank"
-          rel="noopener"
-        >
-          <MailIcon class="size-4 md:size-6" />
-          stgabrielgp@gmail.com
-        </SocialPill>
+          <Badge>{PROFILE.status}</Badge>
+        </a>
+      </div>
+
+      <h1
+        class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
+      >
+        Hola, soy {PROFILE.name}
+      </h1>
+
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-300 sm:text-xl">
+        <strong class="font-semibold text-sky-300">Ingeniero en Informática</strong>{" "}
+        con <strong class="font-semibold text-white">{PROFILE.yearsExperience}</strong>{" "}
+        en desarrollo Fullstack, Frontend &amp; Mobile. {PROFILE.heroSummary}
+      </p>
+
+      <p class="mt-3 inline-flex items-center gap-1.5 text-sm text-neutral-400">
+        <MapPinIcon class="size-4 text-neutral-500" />
+        {PROFILE.location}
+      </p>
+
+      <nav aria-label="Redes y contacto" class="mt-7 flex flex-wrap gap-3">
+        {
+          SOCIAL_LINKS.map((link) => (
+            <SocialPill
+              href={link.href}
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+            >
+              {link.icon === "linkedin" && <LinkedinIcon class="size-4" />}
+              {link.icon === "github" && <GitHubIcon class="size-4" />}
+              {link.icon === "mail" && <MailIcon class="size-4" />}
+              {link.label}
+            </SocialPill>
+          ))
+        }
       </nav>
     </SectionContainer>
+
     <SectionContainer id="experiencia">
-      <h2 class="text-2xl font-semibold mb-4 flex gap-x-3 items-center">
-        <Briefcase class="size-7" />
+      <h2 class="mb-8 flex items-center gap-x-3 text-2xl font-semibold text-white">
+        <BriefcaseIcon class="size-6 text-sky-300" />
         Experiencia Laboral
       </h2>
       <Experience />
     </SectionContainer>
+
+    <SectionContainer id="proyectos">
+      <h2 class="mb-8 flex items-center gap-x-3 text-2xl font-semibold text-white">
+        <CodeIcon class="size-6 text-sky-300" />
+        Proyectos Destacados
+      </h2>
+      <Projects />
+    </SectionContainer>
+
+    <SectionContainer id="stack">
+      <h2 class="mb-8 flex items-center gap-x-3 text-2xl font-semibold text-white">
+        <LayersIcon class="size-6 text-sky-300" />
+        Stack Técnico e IA
+      </h2>
+      <TechStack />
+    </SectionContainer>
+
+    <SectionContainer id="sobre-mi">
+      <h2 class="mb-8 flex items-center gap-x-3 text-2xl font-semibold text-white">
+        <UserIcon class="size-6 text-sky-300" />
+        Sobre mí
+      </h2>
+      <About />
+    </SectionContainer>
   </main>
 </Layout>
+
+<script>
+  const heroSlot = document.getElementById("hero-avatar-slot");
+  const heroAvatar = document.getElementById("hero-avatar");
+  const headerWrap = document.getElementById("header-avatar-wrap");
+  const floatingAvatar = document.getElementById("floating-avatar");
+
+  if (heroSlot && heroAvatar && headerWrap && floatingAvatar) {
+    const HERO_SIZE = 64;
+    const HEADER_SIZE = 28;
+    const HEADER_GAP = 10;
+    const SCROLL_DISTANCE = 150;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let rafId = 0;
+
+    const easeInOutCubic = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const updateAvatar = () => {
+      rafId = 0;
+      const scrollY = Math.max(0, window.scrollY);
+      const raw = Math.min(1, scrollY / SCROLL_DISTANCE);
+
+      if (reducedMotion.matches) {
+        const docked = raw >= 0.7;
+        floatingAvatar.style.opacity = "0";
+        heroAvatar.style.opacity = docked ? "0" : "1";
+        headerWrap.style.width = docked ? `${HEADER_SIZE}px` : "0px";
+        headerWrap.style.marginRight = docked ? `${HEADER_GAP}px` : "0px";
+        headerWrap.style.opacity = docked ? "1" : "0";
+        headerWrap.tabIndex = docked ? 0 : -1;
+        return;
+      }
+
+      const p = easeInOutCubic(raw);
+
+      if (raw <= 0.001) {
+        heroAvatar.style.opacity = "1";
+        floatingAvatar.style.opacity = "0";
+        headerWrap.style.width = "0px";
+        headerWrap.style.marginRight = "0px";
+        headerWrap.style.opacity = "0";
+        headerWrap.tabIndex = -1;
+        return;
+      }
+
+      if (raw >= 0.999) {
+        heroAvatar.style.opacity = "0";
+        floatingAvatar.style.opacity = "0";
+        headerWrap.style.width = `${HEADER_SIZE}px`;
+        headerWrap.style.marginRight = `${HEADER_GAP}px`;
+        headerWrap.style.opacity = "1";
+        headerWrap.tabIndex = 0;
+        return;
+      }
+
+      headerWrap.style.width = `${HEADER_SIZE * p}px`;
+      headerWrap.style.marginRight = `${HEADER_GAP * p}px`;
+      headerWrap.style.opacity = "0";
+      headerWrap.tabIndex = -1;
+
+      const heroRect = heroSlot.getBoundingClientRect();
+      const headerRect = headerWrap.getBoundingClientRect();
+
+      const startCx = heroRect.left + heroRect.width / 2;
+      const startCy = heroRect.top + heroRect.height / 2;
+      const endCx = headerRect.left + HEADER_SIZE / 2;
+      const endCy = headerRect.top + headerRect.height / 2;
+
+      const cx = startCx + (endCx - startCx) * p;
+      const cy = startCy + (endCy - startCy) * p;
+      const scale = 1 + (HEADER_SIZE / HERO_SIZE - 1) * p;
+
+      const tx = cx - HERO_SIZE / 2;
+      const ty = cy - HERO_SIZE / 2;
+
+      heroAvatar.style.opacity = "0";
+      floatingAvatar.style.opacity = "1";
+      floatingAvatar.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateAvatar);
+      }
+    };
+
+    updateAvatar();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+  }
+</script>

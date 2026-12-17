@@ -2,6 +2,7 @@
 import "@fontsource-variable/onest";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+
 interface Props {
   title: string;
   description: string;
@@ -11,20 +12,23 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
 
-  <body class="relative text-white">
-    <!-- https://bg.ibelick.com/ -->
+  <body class="relative min-h-screen bg-neutral-950 text-neutral-100 antialiased">
     <div
-      class="absolute top-0 z-[-2] h-full w-full bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 -z-10 bg-neutral-950 bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(56,189,248,0.16),rgba(10,10,10,0))]"
     >
     </div>
     <Header />
@@ -32,89 +36,20 @@ const { title, description } = Astro.props;
     <Footer />
   </body>
 </html>
-<style is:global>
-  /* :root {
-    color-scheme: light;
-  } */
 
-  html {
-    font-family: "Onest Variable", system-ui, sans-serif;
-    scroll-behavior: smooth;
-    color: white;
+<style is:global>
+  :root {
+    color-scheme: dark;
   }
 
-  body {
-    background-color: rgb(10 10 10);
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    overscroll-behavior: none;
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+  html {
+    font-family: "Onest Variable", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    body {
-      color: rgba(255, 255, 255, 0.9);
-    }
-  }
-
-  #header-nav {
-    animation: blur linear both 0.5s;
-    animation-timeline: scroll();
-    animation-range: 0 500px;
-  }
-
-  @keyframes blur {
-    to {
-      backdrop-filter: blur(20px);
-      border-width: 1px;
-      border-color: rgba(0, 0, 0);
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
-      padding-top: 0.25rem;
-      padding-bottom: 0.25rem;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      background-color: rgb(229, 229, 229);
-      border-radius: 9999px;
-    }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    @keyframes blur {
-      from {
-        border: 0px;
-      }
-      to {
-        box-shadow:
-          0px 5px 50px -5px rgba(0, 0, 0, 0.1),
-          0px 0px 0 1px rgba(0, 0, 0, 0.3);
-        background: rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(20px);
-        border-width: 1px;
-        border-color: rgba(0, 0, 0);
-        padding-left: 0.75rem;
-        padding-right: 0.75rem;
-        padding-top: 0.25rem;
-        padding-bottom: 0.25rem;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        background-color: rgba(0, 0, 0, 0.3);
-        border-radius: 9999px;
-      }
-    }
-  }
-
-  .link-active {
-    @apply bg-white/40 font-semibold dark:bg-white/15 shadow-lg shadow-white/20 backdrop-blur-2xl;
   }
 </style>

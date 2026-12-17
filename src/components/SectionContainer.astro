@@ -1,6 +1,15 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+}
+
+const { id, class: className = "" } = Astro.props;
+---
+
 <section
-  id={Astro.props.id}
-  class={`w-full lg:w-[740px] mx-auto ${Astro.props.class}`}
+  id={id}
+  class={`mx-auto w-full max-w-4xl scroll-mt-24 ${className}`}
 >
   <slot />
 </section>
