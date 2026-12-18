@@ -1,0 +1,41 @@
+---
+import { EXPERIENCE, PROJECTS, SKILL_GROUPS } from "../data/portfolio";
+import { getUniqueTechIcons } from "../data/techIcons";
+
+const allTechNames = [
+  ...EXPERIENCE.flatMap((entry) => entry.stack),
+  ...PROJECTS.flatMap((project) => project.stack),
+  ...SKILL_GROUPS.flatMap((group) => group.items),
+];
+
+const uniqueIcons = getUniqueTechIcons(allTechNames);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  class="hidden"
+  width="0"
+  height="0"
+>
+  <defs>
+    {
+      uniqueIcons.map((icon) => (
+        <symbol id={`tech-${icon.id}`} viewBox="0 0 24 24">
+          {icon.stroke ? (
+            <path
+              d={icon.path}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          ) : (
+            <path d={icon.path} fill="currentColor" />
+          )}
+        </symbol>
+      ))
+    }
+  </defs>
+</svg>

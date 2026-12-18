@@ -1,0 +1,20 @@
+---
+import { resolveTechIcon } from "../data/techIcons";
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = "size-3.5" } = Astro.props;
+const resolved = resolveTechIcon(name);
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 24 24"
+  style={`color: ${resolved.color};`}
+  class={`shrink-0 ${className}`}
+>
+  <use href={`#tech-${resolved.id}`}></use>
+</svg>

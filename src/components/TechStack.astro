@@ -1,6 +1,7 @@
 ---
 import { AI_ENGINEERING, SKILL_GROUPS } from "../data/portfolio";
 import Sparkles from "../icons/Sparkles.astro";
+import TechIcon from "./TechIcon.astro";
 ---
 
 <div class="space-y-8">
@@ -17,16 +18,24 @@ import Sparkles from "../icons/Sparkles.astro";
               {group.title}
             </h3>
 
-            <ul class="mt-4 space-y-1.5 text-sm font-medium text-neutral-100">
+            <ul class="mt-4 space-y-2 text-sm font-medium text-neutral-100">
               {core.map((item) => (
-                <li>{item}</li>
+                <li class="flex items-center gap-2.5">
+                  <TechIcon name={item} class="size-4" />
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
 
             {ecosystem.length > 0 && (
-              <p class="mt-3 text-xs leading-relaxed text-neutral-400">
-                {ecosystem.join(" · ")}
-              </p>
+              <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-2 border-t border-white/[0.06] pt-3.5 text-xs text-neutral-400">
+                {ecosystem.map((item) => (
+                  <li class="inline-flex items-center gap-1.5">
+                    <TechIcon name={item} class="size-3.5 opacity-90" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         );
