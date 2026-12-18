@@ -3,56 +3,77 @@ import { PROJECTS } from "../data/portfolio";
 import ExternalLink from "../icons/ExternalLink.astro";
 ---
 
-<div class="grid gap-6">
+<div class="grid gap-5 md:grid-cols-2">
   {
-    PROJECTS.map((project) => (
-      <article class="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-sky-400/30 hover:bg-white/[0.045]">
-        <div class="flex flex-wrap items-start justify-between gap-3">
+    PROJECTS.map((project, index) => {
+      const isFeatured = index === 0;
+      return (
+        <article
+          class:list={[
+            "reveal spotlight-card flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-colors duration-200 hover:border-sky-400/30",
+            isFeatured && "md:col-span-2 md:p-7",
+          ]}
+        >
           <div>
-            <div class="flex flex-wrap items-center gap-2 text-xs text-neutral-400">
-              <span class="rounded-full border border-sky-400/20 bg-sky-400/10 px-2.5 py-0.5 font-medium text-sky-300">
-                {project.category}
-              </span>
-              <span>{project.year}</span>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs text-neutral-400">
+                  <span class="font-medium text-sky-300">
+                    {project.category}
+                  </span>
+                  <span aria-hidden="true" class="text-neutral-600">
+                    ·
+                  </span>
+                  <span>{project.year}</span>
+                </div>
+                <h3 class="mt-1.5 text-xl font-semibold tracking-tight text-white">
+                  {project.name}
+                </h3>
+                <p class="mt-0.5 text-sm text-neutral-400">{project.tagline}</p>
+              </div>
+
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group/link inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-neutral-100 transition hover:border-sky-400/40 hover:bg-sky-400/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
+              >
+                Visitar
+                <ExternalLink class="size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+              </a>
             </div>
-            <h3 class="mt-2 text-xl font-semibold text-white">
-              {project.name}
-            </h3>
-            <p class="text-sm text-neutral-400">{project.tagline}</p>
+
+            <p class="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-[15px]">
+              {project.description}
+            </p>
+
+            <ul
+              class:list={[
+                "mt-4 gap-3 text-sm leading-relaxed text-neutral-300",
+                isFeatured ? "grid md:grid-cols-2" : "space-y-2",
+              ]}
+            >
+              {project.highlights.map((item) => (
+                <li class="flex gap-2.5">
+                  <span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400/80" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-neutral-100 transition hover:border-sky-400/40 hover:bg-sky-400/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
+          <ul
+            class="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.07] pt-4"
+            aria-label="Stack del proyecto"
           >
-            Visitar sitio
-            <ExternalLink class="size-3.5" />
-          </a>
-        </div>
-
-        <p class="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">
-          {project.description}
-        </p>
-
-        <ul class="mt-4 space-y-2 text-sm leading-relaxed text-neutral-300">
-          {project.highlights.map((item) => (
-            <li class="flex gap-2.5">
-              <span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400/80" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-
-        <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Stack del proyecto">
-          {project.stack.map((tech) => (
-            <li class="rounded-md border border-white/10 bg-neutral-900/80 px-2.5 py-0.5 text-xs text-neutral-300">
-              {tech}
-            </li>
-          ))}
-        </ul>
-      </article>
-    ))
+            {project.stack.map((tech) => (
+              <li class="rounded-md bg-white/[0.05] px-2 py-0.5 text-xs text-neutral-300">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </article>
+      );
+    })
   }
 </div>

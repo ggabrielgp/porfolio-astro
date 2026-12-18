@@ -3,10 +3,10 @@ import ExperienceItem from "./ExperienceItem.astro";
 import { EXPERIENCE } from "../data/portfolio";
 ---
 
-<ol class="relative ml-2 space-y-6 border-s border-white/15">
+<ol class="group/list divide-y divide-white/[0.07]">
   {
     EXPERIENCE.map((entry) => (
-      <li class="ms-6">
+      <li class="transition-opacity duration-200 md:group-hover/list:opacity-45 md:hover:!opacity-100">
         <ExperienceItem entry={entry} />
       </li>
     ))

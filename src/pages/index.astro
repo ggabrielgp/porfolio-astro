@@ -11,13 +11,15 @@ import About from "../components/About.astro";
 import LinkedinIcon from "../icons/Linkedin.astro";
 import GitHubIcon from "../icons/GitHub.astro";
 import MailIcon from "../icons/Mail.astro";
+import CopyIcon from "../icons/Copy.astro";
+import CheckIcon from "../icons/Check.astro";
 import BriefcaseIcon from "../icons/Briefcase.astro";
 import CodeIcon from "../icons/Code.astro";
 import LayersIcon from "../icons/Layers.astro";
 import UserIcon from "../icons/User.astro";
 import MapPinIcon from "../icons/MapPin.astro";
 
-import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
+import { PROFILE } from "../data/portfolio";
 ---
 
 <Layout title={PROFILE.seoTitle} description={PROFILE.seoDescription}>
@@ -31,7 +33,7 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
     class="pointer-events-none fixed left-0 top-0 z-[60] size-16 rounded-full border border-white/20 object-cover opacity-0 shadow-lg shadow-black/40 will-change-transform"
   />
 
-  <main id="top" class="space-y-24 px-4 pb-8 pt-12 sm:pt-16">
+  <main id="top" class="space-y-24 px-4 pb-8 pt-12 sm:pt-20">
     <SectionContainer>
       <div class="flex flex-wrap items-center gap-4">
         <div id="hero-avatar-slot" class="size-16 shrink-0">
@@ -55,15 +57,20 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
       </div>
 
       <h1
-        class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
+        class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-5xl"
       >
         Hola, soy {PROFILE.name}
       </h1>
 
-      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-300 sm:text-xl">
-        <strong class="font-semibold text-sky-300">Ingeniero en Informática</strong>{" "}
-        con <strong class="font-semibold text-white">{PROFILE.yearsExperience}</strong>{" "}
-        en desarrollo Fullstack, Frontend &amp; Mobile. {PROFILE.heroSummary}
+      <p
+        class="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-300 sm:text-xl"
+      >
+        <strong class="font-semibold text-sky-300"
+          >Ingeniero en Informática</strong
+        > con{" "}
+        <strong class="font-semibold text-white"
+          >{PROFILE.yearsExperience}</strong
+        > en desarrollo Fullstack, Frontend &amp; Mobile. {PROFILE.heroSummary}
       </p>
 
       <p class="mt-3 inline-flex items-center gap-1.5 text-sm text-neutral-400">
@@ -72,58 +79,92 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
       </p>
 
       <nav aria-label="Redes y contacto" class="mt-7 flex flex-wrap gap-3">
-        {
-          SOCIAL_LINKS.map((link) => (
-            <SocialPill
-              href={link.href}
-              target={link.href.startsWith("http") ? "_blank" : undefined}
-              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-            >
-              {link.icon === "linkedin" && <LinkedinIcon class="size-4" />}
-              {link.icon === "github" && <GitHubIcon class="size-4" />}
-              {link.icon === "mail" && <MailIcon class="size-4" />}
-              {link.label}
-            </SocialPill>
-          ))
-        }
+        <SocialPill
+          href={PROFILE.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <LinkedinIcon class="size-4" />
+          LinkedIn
+        </SocialPill>
+
+        <SocialPill
+          href={PROFILE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <GitHubIcon class="size-4" />
+          GitHub
+        </SocialPill>
+
+        <button
+          id="copy-email-btn"
+          type="button"
+          data-email={PROFILE.email}
+          aria-label={`Copiar correo ${PROFILE.email}`}
+          class="group inline-flex items-center justify-center gap-x-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-neutral-100 transition hover:border-sky-400/40 hover:bg-sky-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
+        >
+          <MailIcon class="size-4 text-neutral-300" />
+          <span id="copy-email-text">{PROFILE.email}</span>
+          <CopyIcon
+            id="copy-email-icon"
+            class="size-3.5 text-neutral-400 transition group-hover:text-sky-300"
+          />
+          <CheckIcon
+            id="copy-email-check"
+            class="hidden size-3.5 text-emerald-400"
+          />
+        </button>
+        <span id="copy-email-status" class="sr-only" aria-live="polite"></span>
       </nav>
     </SectionContainer>
 
     <SectionContainer id="experiencia">
-      <h2 class="mb-8 flex items-center gap-x-3 text-2xl font-semibold text-white">
-        <BriefcaseIcon class="size-6 text-sky-300" />
-        Experiencia Laboral
-      </h2>
+      <div class="mb-6 flex items-center justify-between">
+        <h2 class="flex items-center gap-x-3 text-2xl font-semibold text-white">
+          <BriefcaseIcon class="size-6 text-sky-300" />
+          Experiencia Laboral
+        </h2>
+      </div>
       <Experience />
     </SectionContainer>
 
     <SectionContainer id="proyectos">
-      <h2 class="mb-8 flex items-center gap-x-3 text-2xl font-semibold text-white">
-        <CodeIcon class="size-6 text-sky-300" />
-        Proyectos Destacados
-      </h2>
+      <div class="mb-8 flex items-center justify-between">
+        <h2 class="flex items-center gap-x-3 text-2xl font-semibold text-white">
+          <CodeIcon class="size-6 text-sky-300" />
+          Proyectos Destacados
+        </h2>
+      </div>
       <Projects />
     </SectionContainer>
 
     <SectionContainer id="stack">
-      <h2 class="mb-8 flex items-center gap-x-3 text-2xl font-semibold text-white">
-        <LayersIcon class="size-6 text-sky-300" />
-        Stack Técnico e IA
-      </h2>
+      <div class="mb-8 flex items-center justify-between">
+        <h2 class="flex items-center gap-x-3 text-2xl font-semibold text-white">
+          <LayersIcon class="size-6 text-sky-300" />
+          Stack Técnico e IA
+        </h2>
+      </div>
       <TechStack />
     </SectionContainer>
 
     <SectionContainer id="sobre-mi">
-      <h2 class="mb-8 flex items-center gap-x-3 text-2xl font-semibold text-white">
-        <UserIcon class="size-6 text-sky-300" />
-        Sobre mí
-      </h2>
+      <div class="mb-8 flex items-center justify-between">
+        <h2 class="flex items-center gap-x-3 text-2xl font-semibold text-white">
+          <UserIcon class="size-6 text-sky-300" />
+          Sobre mí
+        </h2>
+      </div>
       <About />
     </SectionContainer>
   </main>
 </Layout>
 
 <script>
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // 1. Scroll-linked header avatar (zero layout thrashing + smooth lerp)
   const heroSlot = document.getElementById("hero-avatar-slot");
   const heroAvatar = document.getElementById("hero-avatar");
   const headerWrap = document.getElementById("header-avatar-wrap");
@@ -134,7 +175,6 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
     const SCROLL_DISTANCE = 140;
     const SMOOTHING = 0.24;
     const EPSILON = 0.0015;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let headerSize = 28;
     let headerGap = 10;
@@ -270,5 +310,139 @@ import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
+  }
+
+  // 2. Active section scroll-spy in navbar
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")
+  );
+  const sectionIds = ["experiencia", "proyectos", "stack", "sobre-mi"];
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => Boolean(el));
+
+  const setActiveNav = (id: string) => {
+    for (const link of navLinks) {
+      link.dataset.active = link.dataset.section === id ? "true" : "false";
+    }
+  };
+
+  if (sections.length > 0 && navLinks.length > 0) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        if (window.scrollY < 100) {
+          setActiveNav("top");
+          return;
+        }
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              a.boundingClientRect.top - b.boundingClientRect.top
+          );
+        if (visible[0]?.target.id) {
+          setActiveNav(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
+    );
+
+    for (const section of sections) {
+      spyObserver.observe(section);
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (window.scrollY < 100) {
+          setActiveNav("top");
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // 3. One-shot scroll reveal (respects reduced motion)
+  const revealEls = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+  if (revealEls.length > 0 && !reducedMotion.matches) {
+    document.documentElement.classList.add("js-ready");
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+
+    for (const el of revealEls) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add("is-visible");
+      } else {
+        revealObserver.observe(el);
+      }
+    }
+  }
+
+  // 4. Desktop-only radial spotlight on project & AI cards
+  if (
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !reducedMotion.matches
+  ) {
+    const cards = document.querySelectorAll<HTMLElement>(".spotlight-card");
+    for (const card of cards) {
+      card.addEventListener(
+        "pointermove",
+        (event) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+        },
+        { passive: true }
+      );
+    }
+  }
+
+  // 5. One-click copy email with tactile confirmation
+  const copyBtn = document.getElementById("copy-email-btn");
+  const copyText = document.getElementById("copy-email-text");
+  const copyIcon = document.getElementById("copy-email-icon");
+  const copyCheck = document.getElementById("copy-email-check");
+  const copyStatus = document.getElementById("copy-email-status");
+
+  if (copyBtn && copyText && copyIcon && copyCheck) {
+    let resetTimer = 0;
+    const email = copyBtn.dataset.email ?? "";
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        window.location.href = `mailto:${email}`;
+        return;
+      }
+
+      copyText.textContent = "Copiado";
+      copyIcon.classList.add("hidden");
+      copyCheck.classList.remove("hidden");
+      if (copyStatus) {
+        copyStatus.textContent = `Correo ${email} copiado al portapapeles`;
+      }
+
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        copyText.textContent = email;
+        copyIcon.classList.remove("hidden");
+        copyCheck.classList.add("hidden");
+        if (copyStatus) {
+          copyStatus.textContent = "";
+        }
+      }, 2000);
+    });
   }
 </script>
